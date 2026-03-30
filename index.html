@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجآت عطلة الربيع</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top, #fef9c3, #dcfce7, #e0f2fe);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+       
+        .box-container {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .box-container:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .gift-box {
+            font-size: 4rem;
+            filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.5));
+            transition: all 0.3s ease;
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0) rotate(0); }
+            25% { transform: translateX(-5px) rotate(-5deg); }
+            50% { transform: translateX(5px) rotate(5deg); }
+            75% { transform: translateX(-5px) rotate(-5deg); }
+            100% { transform: translateX(0) rotate(0); }
+        }
+
+        .shaking {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .opened-box {
+            filter: grayscale(80%) opacity(0.5);
+            transform: scale(0.95);
+        }
+
+        .modal-enter {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+        }
+
+        /* حركات الربيع اللطيفة للورود والفراشات */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(5deg); }
+        }
+        @keyframes flutter {
+            0%, 100% { transform: translateY(0) rotate(-10deg); }
+            50% { transform: translateY(-15px) rotate(15deg); }
+        }
+        .animate-float { animation: float 5s ease-in-out infinite; }
+        .animate-float-delay-1 { animation: float 6s ease-in-out infinite 1s; }
+        .animate-float-delay-2 { animation: float 4.5s ease-in-out infinite 2s; }
+        .animate-flutter { animation: flutter 4s ease-in-out infinite; }
+        .animate-flutter-delay { animation: flutter 3.5s ease-in-out infinite 1.5s; }
+
+    </style>
+</head>
+<body class="text-gray-800 relative pb-20">
+
+    <div class="fixed inset-0 pointer-events-none" style="background-image: radial-gradient(rgba(0,0,0,0.05) 1px, transparent 1px); background-size: 30px 30px; opacity: 0.5;"></div>
+
+    <div class="container mx-auto px-4 pt-12 relative z-10">
+        <header class="text-center mb-16 relative py-12 px-4 max-w-4xl mx-auto rounded-3xl bg-white/30 backdrop-blur-sm border border-white/50 shadow-sm mt-8">
+           
+            <!-- زينة الربيع (عشوائية وفريدة وموزعة على الأطراف) -->
+            <div class="absolute -top-6 -right-2 md:-right-6 text-5xl animate-float opacity-90 drop-shadow-md z-20">🌸</div>
+            <div class="absolute -top-4 -left-2 md:-left-6 text-5xl animate-flutter opacity-90 drop-shadow-md z-20">🦋</div>
+            <div class="absolute top-1/3 -right-4 md:-right-10 text-4xl animate-float-delay-1 opacity-90 drop-shadow-md z-20">🌺</div>
+            <div class="absolute top-1/2 -left-4 md:-left-10 text-5xl animate-float-delay-2 opacity-80 drop-shadow-md z-20">🌻</div>
+            <div class="absolute -bottom-6 right-12 text-4xl animate-flutter-delay opacity-90 drop-shadow-md z-20">🐝</div>
+            <div class="absolute -bottom-8 left-16 text-5xl animate-float-delay-1 opacity-80 drop-shadow-md z-20">🌷</div>
+            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 text-4xl animate-float-delay-2 opacity-80 drop-shadow-md z-20">🌼</div>
+            <div class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 text-3xl animate-flutter opacity-90 drop-shadow-md z-20">🐞</div>
+
+            <!-- النصوص الصافية مع إصلاح تباعد الأسطر والنقاط -->
+            <h1 class="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-amber-500 to-teal-600 mb-10 py-4 leading-normal drop-shadow-sm relative z-10">
+                إجازة ربيع سعيدة
+            </h1>
+           
+            <h2 class="text-2xl md:text-3xl font-bold text-emerald-700 mb-8 mt-6 drop-shadow-sm relative z-10">
+                المدرسة الأبتدائية "ج" - نحف
+            </h2>
+           
+            <div class="w-32 h-1 bg-gradient-to-r from-emerald-200 via-amber-300 to-teal-200 mx-auto mb-8 rounded-full opacity-70"></div>
+           
+            <p class="text-xl md:text-2xl text-emerald-800 font-semibold drop-shadow-sm mb-4 relative z-10">
+                اضغط على صندوقك لتكتشف رسالتك قبل الإجازة!
+            </p>
+            <p class="text-lg md:text-xl text-teal-700 font-bold drop-shadow-sm relative z-10">
+                مع تحيات المربية: المعلمة امتثال سرحان
+            </p>
+        </header>
+
+        <div id="studentsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+            <!-- الصناديق -->
+        </div>
+    </div>
+
+    <!-- نافذة الرسالة -->
+    <div id="messageModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-gray-900 bg-opacity-40 backdrop-blur-sm">
+        <div class="glass-panel w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl p-6 md:p-8 text-center relative modal-enter shadow-2xl shadow-green-200">
+            <button onclick="closeModal()" class="absolute top-4 left-4 text-gray-500 hover:text-gray-800 hover:bg-gray-200 p-2 rounded-full transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="text-6xl mb-4">🌺</div>
+            <h2 id="modalStudentName" class="text-3xl md:text-5xl font-bold text-emerald-600 mb-6 drop-shadow-sm">اسم الطالب</h2>
+           
+            <div class="bg-gradient-to-r from-green-50 to-emerald-100 rounded-2xl p-6 border border-emerald-200 mb-6 shadow-inner text-right">
+                <p id="modalStudentMessage" class="text-xl md:text-2xl leading-relaxed text-gray-800 font-semibold">
+                    هنا تكتب الرسالة...
+                </p>
+            </div>
+           
+            <button onclick="closeModal()" class="mt-4 bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold py-3 px-10 rounded-full text-xl hover:scale-105 transition-transform shadow-lg shadow-green-200">
+                إلى اللقاء في الفصل الثالث 👋
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const students = [
+            { name: "يوسف ايوب", gender: "M", message: "أتمنى لك عطلة ربيع آمنة وسعيدة. بانتظار عودتك في الفصل الثالث بهمة عالية ونشاط لا يتوقف. استمتع بوقتك! 🌟" },
+            { name: "نوران ترك", gender: "F", message: "إجازة ربيع هادئة ومكللة بالصحة والعافية أتمناها لكِ. نلتقي في الفصل الثالث مع أهداف جديدة وتألق مستمر! 🌸" },
+            { name: "هند حجاب", gender: "F", message: "عطلة سعيدة وآمنة. استريحي جيداً لنبدأ الفصل الثالث بإرادة قوية وآمال مفعمة بالنجاح! 🌺" },
+            { name: "سامح ذباح", gender: "M", message: "أتمنى لك إجازة ربيعية مريحة ومليئة بالفرح. بانتظار طاقاتك الإيجابية في الفصل الثالث لنحقق إنجازات أكبر! 🏆" },
+            { name: "محمد ربيع", gender: "M", message: "عطلة ربيع سعيدة وآمنة. أتمنى أن تعود إلينا في الفصل الثالث بحيوية ونشاط متجدد لتحقيق كل طموحاتك! ✨" },
+            { name: "جوانا سرحان", gender: "F", message: "أتمنى لكِ عطلة ربيع هادئة ومكللة بالصحة. موعدنا في الفصل الثالث مع أحلام جديدة وتفوق دائم! 🌷" },
+            { name: "فادي سرحان", gender: "M", message: "إجازة سعيدة وآمنة لك ولعائلتك. استعد للفصل الثالث بهمة تعانق السماء وإرادة لا تلين! 🚀" },
+            { name: "محمود سرحان", gender: "M", message: "أتمنى لك عطلة ربيعية تملؤها السعادة والراحة. نلتقي قريباً لنكمل رحلة النجاح بأهداف جديدة وطموح كبير! 🏅" },
+            { name: "فارس سعيد", gender: "M", message: "عطلة ربيع آمنة وهادئة. عد إلينا في الفصل الثالث بطاقتك المعهودة لنرسم معاً أجمل الآمال والنجاحات! 🌟" },
+            { name: "شهد سواعد", gender: "F", message: "إجازة ربيع سعيدة ومكللة بالعافية. بانتظارك في الفصل الثالث لننطلق نحو أهداف جديدة بإرادة قوية! 🍯" },
+            { name: "ليال شباط", gender: "F", message: "أتمنى لكِ عطلة ربيع تملؤها السكينة والفرح. نلتقي في الفصل الثالث بحيوية ونشاط لنكمل مسيرة الإبداع! 💫" },
+            { name: "لارين عبدالغني", gender: "F", message: "عطلة ربيع هادئة وآمنة أتمناها لكِ. استعدي لفصل ثالث مليء بالآمال الجميلة والتفوق المستمر! 🎨" },
+            { name: "احمد عثمان", gender: "M", message: "إجازة ربيع سعيدة وممتعة. بانتظار عودتك القوية في الفصل الثالث بهمم عالية ونشاط متجدد! ⚡" },
+            { name: "احمد عمر", gender: "M", message: "أتمنى لك عطلة ربيعية مكللة بالصحة والعافية. موعدنا في الفصل الثالث لنحقق أهدافاً جديدة ورائعة! 🧠" },
+            { name: "محمد فطوم", gender: "M", message: "عطلة ربيع آمنة وسعيدة. عد إلينا في الفصل الثالث بإرادة صلبة وعزيمة لتحقيق المزيد من النجاحات! 🛡️" },
+            { name: "احمد قادري", gender: "M", message: "أتمنى لك إجازة هادئة ومريحة. نلتقي في الفصل الثالث بطاقات متجددة وآمال مشرقة للمستقبل! 📈" },
+            { name: "كرم قادري", gender: "M", message: "عطلة ربيعية سعيدة ومكللة بالصحة. بانتظارك في الفصل الثالث لنبدأ معاً رحلة جديدة من التميز والإبداع! 🤝" },
+            { name: "كنان قادري", gender: "M", message: "أتمنى لك عطلة ربيع آمنة تملؤها السعادة. استعد للفصل الثالث بحيوية ونشاط لنعانق النجاح من جديد! ☀️" },
+            { name: "سلاف قدوره", gender: "F", message: "إجازة ربيع هادئة وجميلة كروحك. موعدنا في الفصل الثالث مع همم عالية وإرادة قوية لتحقيق الأحلام! 🌻" },
+            { name: "حسن قشقوش", gender: "M", message: "عطلة ربيع سعيدة ومكللة بالعافية. ننتظر عودتك في الفصل الثالث بأهداف جديدة وطموح لا يحد! 🎉" },
+            { name: "براء قيس", gender: "M", message: "أتمنى لك إجازة ربيعية آمنة وممتعة. بانتظار تألقك في الفصل الثالث بنشاط وهمة عالية! 💎" },
+            { name: "حسن قيس", gender: "M", message: "عطلة ربيع هادئة ومريحة. عد إلينا في الفصل الثالث مفعماً بالحيوية لتحقيق آمال وأهداف جديدة! 👑" },
+            { name: "عبدالرحيم قيس", gender: "M", message: "إجازة سعيدة ومكللة بالصحة. نلتقي في الفصل الثالث بإرادة قوية وعزيمة لتحقيق أفضل النتائج! 🥇" },
+            { name: "فاطمه قيس", gender: "F", message: "أتمنى لكِ عطلة ربيع آمنة ومليئة بالفرح. استعدي لفصل ثالث مشرق بأهدافك الجميلة وحيويتك! 🎀" },
+            { name: "حسن مصري", gender: "M", message: "عطلة ربيعية سعيدة وهادئة. بانتظار عودتك في الفصل الثالث بنشاط متجدد وهمة تعانق النجوم! 🎯" },
+            { name: "رزق مطر", gender: "M", message: "أتمنى لك إجازة ربيع مكللة بالصحة والعافية. نلتقي في الفصل الثالث بآمال عريضة وإرادة قوية للنجاح! 😊" },
+            { name: "مي مصري", gender: "F", message: "عطلة ربيع آمنة وسعيدة أتمناها لكِ. موعدنا في الفصل الثالث لنكمل معاً مسيرة الإبداع والتميز! 🎊" }
+        ];
+
+        const grid = document.getElementById('studentsGrid');
+       
+        students.forEach((student, index) => {
+            const boxWrapper = document.createElement('div');
+            boxWrapper.className = 'box-container flex flex-col items-center justify-center p-4 rounded-2xl glass-panel';
+            boxWrapper.id = `box-${index}`;
+            boxWrapper.onclick = () => openBox(index);
+           
+            boxWrapper.innerHTML = `
+                <div class="gift-box mb-3" id="icon-${index}">🎁</div>
+                <h3 class="text-xl md:text-2xl font-bold text-gray-800 text-center w-full drop-shadow-sm pb-2 border-b border-gray-200/60">
+                    ${student.name}
+                </h3>
+                <span class="mt-2 text-xs text-green-700 font-bold bg-green-100/80 px-3 py-1 rounded-full opacity-0 transition-opacity border border-green-200" id="badge-${index}">تم الفتح ✓</span>
+            `;
+            grid.appendChild(boxWrapper);
+        });
+
+        function openBox(index) {
+            const boxWrapper = document.getElementById(`box-${index}`);
+            const icon = document.getElementById(`icon-${index}`);
+            const badge = document.getElementById(`badge-${index}`);
+            const student = students[index];
+
+            if(boxWrapper.classList.contains('opened')) return;
+
+            icon.classList.add('shaking');
+
+            setTimeout(() => {
+                icon.classList.remove('shaking');
+                icon.innerHTML = '✨';
+                boxWrapper.classList.add('opened');
+                boxWrapper.classList.add('opened-box');
+                badge.classList.remove('opacity-0');
+               
+                fireConfetti();
+                showModal(student.name, student.message, student.gender);
+            }, 500);
+        }
+
+        function fireConfetti() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 5, angle: 60, spread: 55, origin: { x: 0 },
+                    colors: ['#FFD700', '#FF69B4', '#FFF8DC'], shapes: ['star'], scalar: 1.2
+                });
+                confetti({
+                    particleCount: 5, angle: 120, spread: 55, origin: { x: 1 },
+                    colors: ['#32CD32', '#00FA9A', '#DA70D6', '#FFB6C1'], shapes: ['circle'], scalar: 0.8
+                });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+
+        const modal = document.getElementById('messageModal');
+        const modalName = document.getElementById('modalStudentName');
+        const modalMessage = document.getElementById('modalStudentMessage');
+
+        function showModal(name, message, gender) {
+            // استخراج الاسم الأول
+            const firstName = name.split(' ')[0];
+            // تحديد الكلمة المناسبة (عزيزي/عزيزتي)
+            const prefix = gender === 'F' ? 'عزيزتي' : 'عزيزي';
+           
+            modalName.textContent = name;
+           
+            // تنسيق الرسالة من الداخل لتشمل (عزيزي/عزيزتي + الاسم الأول) مع توقيع المعلمة
+            modalMessage.innerHTML = `
+                <span class="text-emerald-700 font-black text-3xl mb-3 block">${prefix} ${firstName}،</span>
+                <span class="text-gray-700 block mb-6">${message}</span>
+                <span class="text-teal-600 font-bold text-lg block border-t border-emerald-100 pt-4 mt-2">
+                    معلمتك المحبة،<br>امتثال سرحان 🌸
+                </span>
+            `;
+           
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+    </script>
+</body>
+</html>
